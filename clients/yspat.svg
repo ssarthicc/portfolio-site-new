@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="50%" stop-color="#09090b"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4af37"/>
+      <stop offset="50%" stop-color="#f3e5ab"/>
+      <stop offset="100%" stop-color="#aa771c"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="36" fill="url(#bg)"/>
+  <rect x="2" y="2" width="196" height="196" rx="34" fill="none" stroke="url(#purple)" stroke-width="3" stroke-opacity="0.4"/>
+  <circle cx="100" cy="100" r="70" fill="none" stroke="url(#gold)" stroke-width="2" stroke-dasharray="4 6" opacity="0.6"/>
+  <text x="100" y="112" font-family="'Inter', sans-serif" font-weight="900" font-size="52" fill="url(#gold)" text-anchor="middle" letter-spacing="2">YS</text>
+  <text x="100" y="145" font-family="'Inter', sans-serif" font-weight="700" font-size="12" fill="#a1a1aa" text-anchor="middle" letter-spacing="4">AGENCY</text>
+</svg>

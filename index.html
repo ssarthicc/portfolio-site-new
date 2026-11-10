@@ -3,175 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>editedbyssarthicc | Short-form Video Editor</title>
+  <title>editedbyssarthicc | Video Editor &amp; Motion Designer</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: "#A855F7",
-            accent: "#9333EA",
-            dark: "#000000",
-            glass: "rgba(255, 255, 255, 0.05)",
-            "glass-border": "rgba(255, 255, 255, 0.1)",
-          },
-          fontFamily: {
-            sans: ["Inter", "sans-serif"],
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
+    @font-face {
+      font-family: 'Akira';
+      src: url('fonts/Akira-Expanded-Demo.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'VCR';
+      src: url('fonts/VCR_OSD_MONO_1.001.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-akira: 'Akira', 'Syne', system-ui, -apple-system, sans-serif;
+      --font-vcr: 'VCR', 'Inter', monospace;
+    }
+
     body {
-      background: #000;
-      color: #fff;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
-      font-family: "Inter", sans-serif;
+      margin: 0;
+      padding: 0;
     }
 
-    .glass-card {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: all 0.3s ease;
+    .font-akira {
+      font-family: var(--font-akira);
+      letter-spacing: -0.01em;
     }
 
-    .glass-card:hover {
-      border-color: rgba(168, 85, 247, 0.35);
-      box-shadow: 0 0 30px rgba(168, 85, 247, 0.12);
+    .font-vcr {
+      font-family: var(--font-vcr);
     }
 
-    .nav-link {
-      position: relative;
+    /* Loofus.co style buttons */
+    .btn-primary {
+      background-color: transparent;
+      border: 2px solid #a855f7;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      padding: 0.6rem 1.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      width: 0;
-      height: 2px;
-      left: 0;
-      bottom: -5px;
-      background: #a855f7;
-      transition: width 0.3s ease;
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      border-color: #c084fc;
+      background-color: rgba(168, 85, 247, 0.2);
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.45);
+      color: #ffffff;
     }
 
-    .nav-link:hover::after {
-      width: 100%;
+    .btn-secondary {
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background-color: transparent;
+      color: #ffffff;
     }
 
-    .stats-item p:first-child {
-      transition: all 0.3s ease;
+    .btn-secondary:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
     }
 
-    .stats-item:hover p:first-child {
-      color: #a855f7;
-      transform: translateY(-4px);
+    .btn-filled {
+      border-radius: 9999px;
+      border: 2px solid #ffffff;
+      background-color: #ffffff;
+      color: #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .hero-section {
-      position: relative;
-      min-height: 100vh;
-      overflow: hidden;
-      isolation: isolate;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.12), transparent 30%),
-        radial-gradient(circle at 20% 80%, rgba(147, 51, 234, 0.08), transparent 32%),
-        #000;
+    .btn-filled:hover {
+      background-color: transparent;
+      color: #ffffff;
+      transform: translateY(-2px);
     }
 
-    .hero-bg-media {
-      position: absolute;
+    /* Fixed background video with subtle motion */
+    .bg-video-container {
+      position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -10;
+      pointer-events: none;
+      background: #000000;
+    }
+
+    .bg-video-media {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center center;
-      opacity: 1;
-      filter: blur(5px) saturate(0.9);
-      z-index: -3;
-      pointer-events: none;
-      
+      opacity: 0.85;
+      filter: contrast(110%) brightness(90%);
     }
 
-    .hero-overlay {
+    .bg-overlay-gradient {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.1), transparent 28%),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.7));
-      z-index: -2;
-      pointer-events: none;
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.6) 40%, rgba(0, 0, 0, 0.8) 100%),
+        radial-gradient(circle at 50% 30%, rgba(116, 70, 166, 0.1) 0%, transparent 65%);
     }
 
-    .hero-noise {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to right, rgba(255,255,255,0.015), rgba(255,255,255,0)),
-        linear-gradient(to bottom, rgba(255,255,255,0.015), rgba(255,255,255,0));
-      z-index: -1;
-      pointer-events: none;
+    /* Loofus style cards */
+    .dark-card {
+      background: rgba(18, 18, 18, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.5rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .profile-shell {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-      aspect-ratio: 1.45 / 1;
-      border-radius: 999px;
-      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.1), rgba(255,255,255,0.01) 60%, transparent 100%);
-      border: 1px solid rgba(168, 85, 247, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        0 0 80px rgba(168, 85, 247, 0.08),
-        inset 0 0 40px rgba(168, 85, 247, 0.03);
+    .dark-card:hover {
+      border-color: rgba(168, 85, 247, 0.5);
+      box-shadow: 0 14px 35px -10px rgba(168, 85, 247, 0.25);
     }
 
-    .profile-ring {
-      position: absolute;
-      inset: 10%;
-      border-radius: 999px;
-      border: 1px solid rgba(168, 85, 247, 0.12);
-      animation: pulseRing 3s ease-in-out infinite;
-    }
-
-    @keyframes pulseRing {
+    /* Profile Halo Animation */
+    @keyframes pulseHalo {
       0%, 100% {
         transform: scale(1);
-        opacity: 0.65;
+        opacity: 0.6;
       }
       50% {
-        transform: scale(1.03);
-        opacity: 1;
+        transform: scale(1.04);
+        opacity: 0.9;
       }
     }
 
-    .purple-glow {
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, transparent 70%);
-      z-index: -1;
-      pointer-events: none;
-      filter: blur(12px);
+    .profile-glow-ring {
+      animation: pulseHalo 4s ease-in-out infinite;
+    }
+
+    /* Infinite Horizontal Scroller for Clients */
+    .landing-scroller-container {
+      overflow: hidden;
+      width: 100vw;
+      position: relative;
+      left: 50%;
+      right: 50%;
+      margin-left: -50vw;
+      margin-right: -50vw;
+    }
+
+    .landing-scroller-wrapper {
+      display: flex;
+      width: max-content;
+      animation: scroller 28s linear infinite;
+      will-change: transform;
+    }
+
+    .landing-scroller {
+      display: flex;
+      align-items: center;
+      min-width: max-content;
+      will-change: transform;
+    }
+
+    @keyframes scroller {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
     }
 
     section[id] {
-      scroll-margin-top: 110px;
+      scroll-margin-top: 100px;
     }
 
     ::-webkit-scrollbar {
@@ -179,440 +222,676 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: #000;
+      background: #000000;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #2b2b2b;
-      border-radius: 999px;
+      background: #262626;
+      border-radius: 9999px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: #444;
+      background: #404040;
     }
   </style>
 </head>
-<body class="font-sans">
+<body class="selection:bg-purple-600 selection:text-white">
 
-  <!-- NAVBAR -->
-  <nav
-    id="navbar"
-    class="fixed top-0 left-0 w-full z-[9999] px-6 py-6 md:px-12 border-b border-white/5 bg-black/95 backdrop-blur-xl transition-all duration-300"
-  >
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <a href="#" class="text-xl font-extrabold tracking-tighter hover:text-primary transition-colors">
-        editedby<span class="text-primary">ssarthicc</span>
-      </a>
-
-      <div class="hidden md:flex items-center gap-10">
-        <a href="#work" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Work</a>
-        <a href="#services" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Services</a>
-        <a href="#testimonials" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Testimonials</a>
-        <a href="#wins" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Wins</a>
-        <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-white">Contact</a>
-      </div>
-
-      <div class="flex items-center gap-4">
-        <a
-          href="https://www.instagram.com/ssarthicc/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="bg-primary hover:bg-accent text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all hover:scale-105 active:scale-95 shadow-lg shadow-primary/20"
-        >
-          Let's Talk
-        </a>
-
-        <button id="menu-btn" class="md:hidden text-white focus:outline-none">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div
-      id="mobile-menu"
-      class="hidden md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-b border-white/10 py-8 px-6 flex flex-col gap-6 items-center"
-    >
-      <a href="#work" class="text-lg font-medium text-gray-300 hover:text-white mobile-link">Work</a>
-      <a href="#services" class="text-lg font-medium text-gray-300 hover:text-white mobile-link">Services</a>
-      <a href="#testimonials" class="text-lg font-medium text-gray-300 hover:text-white mobile-link">Testimonials</a>
-      <a href="#wins" class="text-lg font-medium text-gray-300 hover:text-white mobile-link">Wins</a>
-      <a href="#contact" class="text-lg font-medium text-gray-300 hover:text-white mobile-link">Contact</a>
-    </div>
-  </nav>
-
-  <!-- HERO SECTION ONLY HAS THE VIDEO BACKGROUND -->
-  <section class="hero-section">
+  <!-- BACKGROUND VIDEO/GIF RUNNING IN THE BACK -->
+  <div class="bg-video-container" aria-hidden="true">
     <video
-      class="hero-bg-media"
+      class="bg-video-media"
       autoplay
       muted
       loop
       playsinline
       preload="auto"
-      aria-hidden="true"
     >
       <source src="hero-bg.mp4" type="video/mp4">
     </video>
-    <div class="hero-overlay"></div>
-    <div class="hero-noise"></div>
+    <div class="bg-overlay-gradient"></div>
+  </div>
 
-    <!-- HERO CONTENT -->
-    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-36 pb-20 min-h-screen flex items-center">
-      <div class="grid md:grid-cols-2 gap-14 items-center w-full">
+  <!-- HEADER / NAVBAR -->
+  <header
+    id="navbar"
+    class="w-full fixed top-0 left-0 flex flex-row items-center justify-between px-6 md:px-16 py-4 sm:py-5 z-50 transition-all duration-300 bg-black/60 backdrop-blur-md border-b border-white/5"
+  >
+    <!-- Logo -->
+    <a href="#home" class="font-akira text-lg sm:text-xl md:text-2xl text-white tracking-wider hover:opacity-85 transition-opacity">
+      editedbyssarthicc
+    </a>
 
-        <!-- LEFT -->
-        <div class="relative flex justify-center md:justify-start order-2 md:order-1" data-aos="fade-right">
-          <div class="purple-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+    <!-- Nav items: HOME, PREVIOUS WORK, TESTIMONIALS, CONTACT -->
+    <nav class="hidden md:flex flex-row items-center gap-10 font-vcr text-sm uppercase tracking-widest">
+      <a href="#home" class="text-white/80 hover:text-white transition-colors">HOME</a>
+      <a href="#previous-work" class="text-white/80 hover:text-white transition-colors">PREVIOUS WORK</a>
+      <a href="#testimonials" class="text-white/80 hover:text-white transition-colors">TESTIMONIALS</a>
+      <a href="#contact" class="btn-primary text-xs py-2 px-6">CONTACT</a>
+    </nav>
 
-          <div class="profile-shell">
-            <div class="profile-ring"></div>
-            <div class="w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-primary/25 shadow-2xl shadow-primary/10">
-              <img src="pfp.jpg" alt="Sarthak" class="w-full h-full object-cover" />
+    <!-- Mobile Menu Button -->
+    <button id="menu-btn" class="md:hidden text-white focus:outline-none p-2" aria-label="Toggle Menu">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden fixed top-16 left-0 w-full bg-black/95 backdrop-blur-2xl border-b border-white/10 py-6 px-6 flex flex-col gap-5 items-center z-40 font-vcr text-base uppercase tracking-widest"
+  >
+    <a href="#home" class="mobile-link text-white/90 hover:text-white">HOME</a>
+    <a href="#previous-work" class="mobile-link text-white/90 hover:text-white">PREVIOUS WORK</a>
+    <a href="#testimonials" class="mobile-link text-white/90 hover:text-white">TESTIMONIALS</a>
+    <a href="#contact" class="mobile-link btn-primary text-xs py-2.5 px-8 mt-2">CONTACT</a>
+  </div>
+
+  <main class="w-full">
+
+    <!-- HERO SECTION: LOGO, HEADING, PHOTO, STATS & CLIENTELE ALL VISIBLE TOGETHER -->
+    <section id="home" class="min-h-screen flex flex-col justify-between pt-20 sm:pt-24 pb-3 sm:pb-4 px-6 md:px-16 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center my-auto">
+
+        <!-- Left Column: Headline, Subtitle, Copy, Buttons -->
+        <div class="lg:col-span-7" data-aos="fade-right" data-aos-duration="900">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-900/30 border border-purple-500/30 text-purple-300 text-xs font-vcr tracking-widest uppercase mb-2 sm:mb-2.5">
+            <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+            VIDEOGRAPHER • EDITOR • FULL STACK CREATIVE
+          </div>
+
+          <!-- Headline with Hand-Drawn Annotation Arrow pointing to Profile Photo -->
+          <div class="relative inline-block mb-3 sm:mb-4">
+            <h1 class="font-akira text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] text-white uppercase leading-[1.08] tracking-tight">
+              LOVES DOING<br>CREATIVE SH*T
+            </h1>
+
+            <!-- Hand-drawn curved arrow pointing to profile photo (Desktop) -->
+            <div class="hidden lg:flex items-center gap-1.5 absolute left-[96%] top-0 xl:-top-2 pointer-events-none select-none z-20">
+              <span class="font-vcr text-[11px] xl:text-xs text-purple-300 tracking-widest uppercase bg-purple-950/60 border border-purple-500/30 px-2.5 py-0.5 rounded-full shadow-lg backdrop-blur-sm whitespace-nowrap -rotate-6">
+                (that's me)
+              </span>
+              <svg class="w-24 h-14 xl:w-32 xl:h-16 text-purple-400 drop-shadow-[0_0_8px_rgba(168,85,247,0.6)]" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 8 46 C 26 22, 60 10, 105 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 88 12 C 96 16, 102 19, 105 22 C 99 28, 93 35, 89 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-gray-300/90 max-w-xl leading-relaxed mb-4">
+            High Retention editing for creators who want to grow. I handle the entire post-production process so your content is built not only to perform, but to drive engagement, retention, and growth.
+          </p>
+
+          <div class="flex flex-row flex-wrap items-center gap-3 font-vcr">
+            <a href="#previous-work" class="btn-primary text-xs py-2 px-6">
+              PREVIOUS WORK
+            </a>
+            <a href="#contact" class="btn-secondary text-xs py-2 px-6">
+              CONTACT
+            </a>
           </div>
         </div>
 
-        <!-- RIGHT -->
-        <div class="space-y-8 order-1 md:order-2" data-aos="fade-left">
-          <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-[0.22em] uppercase">
-            Videographer - Editor - Full Stack Creative
+        <!-- Right Column: Sarthak's Photo on the right side of the text -->
+        <div class="lg:col-span-5 flex flex-col items-center lg:items-end justify-center" data-aos="fade-left" data-aos-duration="900">
+          
+          <!-- Mobile Hand-Drawn Annotation Arrow pointing to photo -->
+          <div class="lg:hidden flex items-center justify-center gap-2 mb-3 pointer-events-none select-none">
+            <span class="font-vcr text-[10px] text-purple-300 tracking-widest uppercase bg-purple-950/50 border border-purple-500/30 px-2.5 py-0.5 rounded-full shadow-sm">
+              (that's me)
+            </span>
+            <svg class="w-5 h-7 text-purple-400 drop-shadow-[0_0_6px_rgba(168,85,247,0.5)] transform rotate-6" viewBox="0 0 24 36" fill="none">
+              <path d="M 12 4 C 10 14, 15 22, 12 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M 6 22 C 9 25, 11 27, 12 28 C 13 27, 15 25, 18 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
 
-          <h1 class="text-5xl md:text-7xl font-black leading-[0.98] tracking-tight max-w-3xl">
-            High Retention editing for creators who want <span class="text-primary">to grow.</span>
-          </h1>
+          <div class="relative flex items-center justify-center">
+            <!-- Purple ambient glow -->
+            <div class="absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-purple-600/25 blur-3xl pointer-events-none -z-10"></div>
 
-          <p class="text-lg md:text-xl text-gray-300/85 max-w-xl leading-relaxed">
-            I handle the entire post-production process so your content is built not only to perform,
-            but to drive engagement, retention, and growth.
-          </p>
+            <!-- Pulsing outer orbital ring -->
+            <div class="profile-glow-ring absolute -inset-3 sm:-inset-4 rounded-full border border-purple-500/30 pointer-events-none"></div>
 
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a
-              href="https://www.instagram.com/ssarthicc/"
-              target="_blank"
-              class="bg-primary hover:bg-accent text-white px-8 py-4 rounded-xl text-base font-bold transition-all text-center shadow-xl shadow-primary/20 hover:scale-[1.02]"
-            >
-              Work With Me
-            </a>
-
-            <a
-              href="#work"
-              class="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-8 py-4 rounded-xl text-base font-bold transition-all text-center"
-            >
-              See My Work
-            </a>
-          </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 pt-8 border-t border-white/10 max-w-4xl">
-            <div class="stats-item">
-              <p class="text-[2rem] md:text-3xl font-black text-white whitespace-nowrap">100M+</p>
-              <p class="text-xs text-gray-500 uppercase tracking-[0.18em] font-bold mt-1">Views Generated</p>
-            </div>
-            <div class="stats-item">
-              <p class="text-[2rem] md:text-3xl font-black text-white whitespace-nowrap">4+ Years</p>
-              <p class="text-xs text-gray-500 uppercase tracking-[0.18em] font-bold mt-1">Experience</p>
-            </div>
-            <div class="stats-item">
-              <p class="text-[2rem] md:text-3xl font-black text-white whitespace-nowrap">200+</p>
-              <p class="text-xs text-gray-500 uppercase tracking-[0.18em] font-bold mt-1">Videos Edited</p>
-            </div>
-            <div class="stats-item">
-              <p class="text-[2rem] md:text-3xl font-black text-white whitespace-nowrap">33+</p>
-              <p class="text-xs text-gray-500 uppercase tracking-[0.18em] font-bold mt-1">Happy Clients</p>
+            <!-- Circular Photo Frame -->
+            <div class="w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 lg:w-68 lg:h-68 rounded-full overflow-hidden border-2 border-purple-500/50 shadow-[0_0_60px_rgba(168,85,247,0.25)] relative bg-black">
+              <img
+                src="profile-camera.jpg"
+                alt="Sarthak - Video Editor &amp; Motion Designer"
+                class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"
+              />
             </div>
           </div>
         </div>
 
       </div>
-    </div>
-  </section>
 
-  <!-- TESTIMONIALS -->
-  <section id="testimonials" class="py-24 px-6 md:px-12 max-w-7xl mx-auto relative overflow-hidden">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/5 blur-[120px] rounded-full z-0 pointer-events-none"></div>
-    <div class="relative z-10">
+      <!-- STATS BANNER IN THE GAP BETWEEN HERO CONTENT AND CLIENT SCROLLER -->
+      <div class="w-full my-auto py-2.5 sm:py-3 border-y border-white/10" data-aos="fade-up">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <div>
+            <p class="font-akira text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">100M+</p>
+            <p class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-[0.2em] font-semibold mt-0.5">Views Generated</p>
+          </div>
+          <div>
+            <p class="font-akira text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">4+ YRS</p>
+            <p class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-[0.2em] font-semibold mt-0.5">Experience</p>
+          </div>
+          <div>
+            <p class="font-akira text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">200+</p>
+            <p class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-[0.2em] font-semibold mt-0.5">Videos Produced</p>
+          </div>
+          <div>
+            <p class="font-akira text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">33+</p>
+            <p class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-[0.2em] font-semibold mt-0.5">Happy Clients</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM DECK: CLIENTS I'VE WORKED WITH HEADING & INFINITE SCROLLER -->
+      <div class="w-full mt-auto pt-2">
+        <div class="pb-2" data-aos="fade-up">
+          <p class="font-vcr text-xs sm:text-sm uppercase tracking-[0.25em] text-gray-400 font-bold flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+            CLIENTS I'VE WORKED WITH
+          </p>
+        </div>
+
+        <!-- INFINITE HORIZONTAL ROLLING CLIENTS / LOGOS BAR (LIKE LOOFUS.CO SCROLLER) -->
+        <div class="landing-scroller-container pb-2 relative select-none" data-aos="fade-up">
+        <!-- Edge Fades for Smooth Infinite Rolling -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-44 bg-gradient-to-r from-black via-black/80 to-transparent z-10"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-44 bg-gradient-to-l from-black via-black/80 to-transparent z-10"></div>
+
+        <div class="landing-scroller-wrapper">
+          <!-- Track Group 1 -->
+          <div class="landing-scroller flex items-center gap-5 pr-5">
+            <!-- Client 1: Devin Jatho -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/devin-jatho.jpg" alt="devin jatho" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">devin jatho</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">433k+ on Instagram</span>
+              </div>
+            </div>
+
+            <!-- Client 2: Afigtrades -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/afigtrades.jpg" alt="afigtrades" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-[center_15%] border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">afigtrades</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">581k+ followers on IG</span>
+              </div>
+            </div>
+
+            <!-- Client 3: Sam Zia -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/samzia.jpg" alt="samzia" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">samzia</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">704k+ followers on IG</span>
+              </div>
+            </div>
+
+            <!-- Client 4: Heyhatsy -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/heyhatsy.png" alt="heyhatsy" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain p-1.5 border border-white/10 shrink-0 bg-black/80" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">heyhatsy</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">150k+ on Instagram</span>
+              </div>
+            </div>
+
+            <!-- Client 5: Austinvro -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/austinvro.jpg" alt="austinvro" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">austinvro</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">5.1M+ on TikTok</span>
+              </div>
+            </div>
+
+            <!-- Client 6: Therealbrianmark -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/therealbrianmark.jpg" alt="therealbrianmark" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">therealbrianmark</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">622k+ on Instagram</span>
+              </div>
+            </div>
+
+            <!-- Client 7: MMG -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/mmg.jpg" alt="mmg" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">mmg</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">3.2M+ on YouTube</span>
+              </div>
+            </div>
+
+            <!-- Client 8: Savage Mike -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/savagemike.jpg" alt="savage mike" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">savage mike</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">500k+ on YouTube</span>
+              </div>
+            </div>
+
+            <!-- Client 9: Ys.pat -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/yspat.svg" alt="ys.pat" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">ys.pat</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">$8M+ Agency Owner on Instagram</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Track Group 2 (Duplicate for Seamless Infinite Loop) -->
+          <div class="landing-scroller flex items-center gap-5 pr-5" aria-hidden="true">
+            <!-- Client 1: Devin Jatho -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/devin-jatho.jpg" alt="devin jatho" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">devin jatho</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">433k+ on Instagram</span>
+              </div>
+            </div>
+
+            <!-- Client 2: Afigtrades -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/afigtrades.jpg" alt="afigtrades" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover object-[center_15%] border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">afigtrades</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">581k+ followers on IG</span>
+              </div>
+            </div>
+
+            <!-- Client 3: Sam Zia -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/samzia.jpg" alt="samzia" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">samzia</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">704k+ followers on IG</span>
+              </div>
+            </div>
+
+            <!-- Client 4: Heyhatsy -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/heyhatsy.png" alt="heyhatsy" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain p-1.5 border border-white/10 shrink-0 bg-black/80" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">heyhatsy</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">150k+ on Instagram</span>
+              </div>
+            </div>
+
+            <!-- Client 4: Austinvro -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/austinvro.jpg" alt="austinvro" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">austinvro</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">5.1M+ on TikTok</span>
+              </div>
+            </div>
+
+            <!-- Client 6: Therealbrianmark -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/therealbrianmark.jpg" alt="therealbrianmark" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">therealbrianmark</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">622k+ on Instagram</span>
+              </div>
+            </div>
+
+            <!-- Client 7: MMG -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/mmg.jpg" alt="mmg" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">mmg</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">3.2M+ on YouTube</span>
+              </div>
+            </div>
+
+            <!-- Client 8: Savage Mike -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/savagemike.jpg" alt="savage mike" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">savage mike</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">500k+ on YouTube</span>
+              </div>
+            </div>
+
+            <!-- Client 9: Ys.pat -->
+            <div class="dark-card px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0 min-w-[270px] sm:min-w-[300px] border border-white/10 hover:border-purple-500/60 transition-all duration-300">
+              <img src="clients/yspat.svg" alt="ys.pat" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover border border-white/10 shrink-0 bg-black/60" />
+              <div class="flex flex-col">
+                <span class="font-bold text-sm sm:text-base text-white tracking-wide">ys.pat</span>
+                <span class="font-sans text-xs sm:text-sm text-purple-400 font-semibold tracking-wide mt-0.5">$8M+ Agency Owner on Instagram</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- PREVIOUS WORK SECTION (MATCHING SCREENSHOT LAYOUT) -->
+    <section id="previous-work" class="pt-8 pb-24 px-6 md:px-16 max-w-7xl mx-auto">
+
+      <!-- Header & Call-To-Action (Matching Screenshot) -->
+      <div class="text-center mb-12 sm:mb-16" data-aos="fade-up">
+        <h2 class="font-akira text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-3">
+          PREVIOUS WORK
+        </h2>
+        <p class="font-sans text-xs sm:text-sm text-gray-400 uppercase tracking-[0.22em] font-semibold mb-8">
+          WATCH MY VIDEO REEL WITH MY BEST WORK.
+        </p>
+        <div>
+          <a href="#featured-work" class="btn-filled text-xs sm:text-sm">
+            VIEW WORK
+          </a>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL VIDEO SHOWCASE (2 IN ONE LINE FOR LAPTOP, 1 FOR MOBILE) -->
+      <div id="featured-work" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-16 sm:mb-20">
+
+        <!-- Horizontal Video 1: Patrick Motivational -->
+        <div class="group dark-card overflow-hidden transition-transform hover:-translate-y-2 border border-white/10 hover:border-purple-500/50 shadow-xl" data-aos="fade-up" data-aos-delay="100">
+          <div class="aspect-video bg-black relative w-full overflow-hidden">
+            <iframe
+              src="https://player.vimeo.com/video/1245505046?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Patrick motivational"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Horizontal Video 2: Afigtrades Motivation -->
+        <div class="group dark-card overflow-hidden transition-transform hover:-translate-y-2 border border-white/10 hover:border-purple-500/50 shadow-xl" data-aos="fade-up" data-aos-delay="200">
+          <div class="aspect-video bg-black relative w-full overflow-hidden">
+            <iframe
+              src="https://player.vimeo.com/video/1245515196?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="afigtrades motivation"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Horizontal Video 3: Miles Motivational -->
+        <div class="group dark-card overflow-hidden transition-transform hover:-translate-y-2 border border-white/10 hover:border-purple-500/50 shadow-xl" data-aos="fade-up" data-aos-delay="300">
+          <div class="aspect-video bg-black relative w-full overflow-hidden">
+            <iframe
+              src="https://player.vimeo.com/video/1245510216?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="miles motivational"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Horizontal Video 4: Bosco Hype Edit -->
+        <div class="group dark-card overflow-hidden transition-transform hover:-translate-y-2 border border-white/10 hover:border-purple-500/50 shadow-xl" data-aos="fade-up" data-aos-delay="400">
+          <div class="aspect-video bg-black relative w-full overflow-hidden">
+            <iframe
+              src="https://player.vimeo.com/video/1245510136?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="bosco hype edit"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- WORK SHOWCASE / VIDEO REELS (4 Featured Vertical Embeds) -->
+      <div id="work-showcase" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+
+        <!-- Project 1 -->
+        <div class="group dark-card overflow-hidden transition-transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+          <div class="aspect-[9/16] bg-black relative">
+            <iframe
+              src="https://player.vimeo.com/video/1175824712?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Project 1"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="group dark-card overflow-hidden transition-transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+          <div class="aspect-[9/16] bg-black relative">
+            <iframe
+              src="https://player.vimeo.com/video/1175824364?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Project 2"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="group dark-card overflow-hidden transition-transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+          <div class="aspect-[9/16] bg-black relative">
+            <iframe
+              src="https://player.vimeo.com/video/839323182?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Project 3"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="group dark-card overflow-hidden transition-transform hover:-translate-y-2" data-aos="fade-up" data-aos-delay="400">
+          <div class="aspect-[9/16] bg-black relative">
+            <iframe
+              src="https://player.vimeo.com/video/1175826484?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
+              class="absolute top-0 left-0 w-full h-full border-0"
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              title="Project 4"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CLIENT WINS / ANALYTICS PROOF -->
+    <section id="wins" class="py-24 px-6 md:px-16 max-w-7xl mx-auto">
       <div class="text-center mb-16" data-aos="fade-up">
-        <h2 class="text-4xl md:text-5xl font-black mb-4">What my clients say</h2>
-        <div class="h-1.5 w-20 bg-primary mx-auto rounded-full"></div>
+        <h2 class="font-akira text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-3">
+          PROVEN RESULTS
+        </h2>
+        <p class="font-sans text-xs sm:text-sm text-gray-400 uppercase tracking-[0.22em] font-semibold">
+          RECENT ANALYTICS &amp; CLIENT GROWTH
+        </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="glass-card p-8 rounded-3xl border-primary/20 shadow-lg shadow-primary/5" data-aos="fade-up" data-aos-delay="100">
-          <div class="flex text-yellow-400 mb-6">
-            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="dark-card p-4 overflow-hidden flex items-center justify-center transition-transform hover:-translate-y-1.5" data-aos="zoom-in" data-aos-delay="100">
+          <img src="stat1.png" class="w-full h-auto rounded-xl object-contain" alt="Analytics win 1">
+        </div>
+        <div class="dark-card p-4 overflow-hidden flex items-center justify-center transition-transform hover:-translate-y-1.5" data-aos="zoom-in" data-aos-delay="200">
+          <img src="stat2.png" class="w-full h-auto rounded-xl object-contain" alt="Analytics win 2">
+        </div>
+        <div class="dark-card p-4 overflow-hidden flex items-center justify-center transition-transform hover:-translate-y-1.5" data-aos="zoom-in" data-aos-delay="300">
+          <img src="stat3.png" class="w-full h-auto rounded-xl object-contain" alt="Analytics win 3">
+        </div>
+        <div class="dark-card p-4 overflow-hidden flex items-center justify-center transition-transform hover:-translate-y-1.5" data-aos="zoom-in" data-aos-delay="400">
+          <img src="stat4.jpg" class="w-full h-auto rounded-xl object-contain" alt="Analytics win 4 - 500k+ Views & Client Growth">
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-24 px-6 md:px-16 max-w-7xl mx-auto">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="font-akira text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-tight mb-3">
+          WHAT MY CLIENTS SAY
+        </h2>
+        <p class="font-sans text-xs sm:text-sm text-gray-400 uppercase tracking-[0.22em] font-semibold">
+          TRUSTED BY TOP CREATORS GLOBALLY
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="dark-card p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+          <div>
+            <div class="flex text-yellow-400 mb-4 text-sm">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+              "I've worked with a lot of editors but ssarthicc is different he did everything to deliver the video on time and it got me 233k+ views in the first 24 hours"
+            </p>
           </div>
-          <p class="text-gray-300 mb-8 italic leading-relaxed">
-            "I've worked with a lot of editors but ssarthicc is different he did everything to deliver the video on time and it got me 233k+ views in the first 24 hours"
-          </p>
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
             <img src="brian-mark.jpg" class="w-12 h-12 rounded-full border border-white/10 object-cover" alt="therealbrianmark">
             <div>
-              <p class="font-bold text-white">therealbrianmark</p>
-              <p class="text-xs text-primary font-bold uppercase tracking-wider">622k followers on IG</p>
+              <p class="font-bold text-sm text-white">therealbrianmark</p>
+              <p class="text-xs text-purple-400 font-semibold uppercase tracking-wider">622k followers on IG</p>
             </div>
           </div>
         </div>
 
-                <!-- Testimonial 2 -->
-                <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="200">
-                    <div class="flex text-yellow-400 mb-6">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-                    </div>
-                    <p class="text-gray-300 mb-8 italic leading-relaxed">
-                        "man sarthak's the goat one of the best editors that i have worked with on my team he's been working with me for the past 2 years and never missed a deadline"
-                    </p>
-                    <div class="flex items-center gap-4">
-                        <img src="devin-jatho.jpg" class="w-12 h-12 rounded-full border border-white/10">
-                        <div>
-                            <p class="font-bold">devin jatho</p>
-                            <p class="text-xs text-primary font-bold uppercase tracking-wider">433k+ followers on ig</p>
-                        </div>
-                    </div>
-                </div>
-
-        <div class="glass-card p-8 rounded-3xl" data-aos="fade-up" data-aos-delay="300">
-          <div class="flex text-yellow-400 mb-6">
-            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        <div class="dark-card p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+          <div>
+            <div class="flex text-yellow-400 mb-4 text-sm">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+              "man sarthak's the goat one of the best editors that i have worked with on my team he's been working with me for the past 2 years and never missed a deadline"
+            </p>
           </div>
-          <p class="text-gray-300 mb-8 italic leading-relaxed">
-            "man ssarthicc really helped me revive my dead yt channel now i got 144k views in the last 48 hours on my shorts page, love this kid"
-          </p>
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+            <img src="devin-jatho.jpg" class="w-12 h-12 rounded-full border border-white/10 object-cover" alt="devin jatho">
+            <div>
+              <p class="font-bold text-sm text-white">devin jatho</p>
+              <p class="text-xs text-purple-400 font-semibold uppercase tracking-wider">433k+ followers on IG</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dark-card p-8 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+          <div>
+            <div class="flex text-yellow-400 mb-4 text-sm">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 italic">
+              "man ssarthicc really helped me revive my dead yt channel now i got 144k views in the last 48 hours on my shorts page, love this kid"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
             <img src="austin-patton.jpg" class="w-12 h-12 rounded-full border border-white/10 object-cover" alt="austin patton">
             <div>
-              <p class="font-bold text-white">austin patton</p>
-              <p class="text-xs text-primary font-bold uppercase tracking-wider">5.1m followers on tiktok</p>
+              <p class="font-bold text-sm text-white">austin patton</p>
+              <p class="text-xs text-purple-400 font-semibold uppercase tracking-wider">5.1M followers on TikTok</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+      
+    </section>
 
-  <!-- CLIENT WINS -->
-  <section id="wins" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-    <div class="text-center mb-16" data-aos="fade-up">
-      <h2 class="text-4xl md:text-5xl font-black mb-4">Client Wins</h2>
-      <div class="h-1.5 w-20 bg-primary mx-auto rounded-full"></div>
-      <p class="text-gray-400 mt-6 text-lg">Recent Wins For My Clients.</p>
-    </div>
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 px-6 md:px-16 max-w-5xl mx-auto text-center">
+      <div class="dark-card p-10 sm:p-14 md:p-20 relative overflow-hidden" data-aos="zoom-in">
+        <h2 class="font-akira text-2xl sm:text-3xl md:text-5xl text-white uppercase leading-tight mb-4">
+          LET'S WORK TOGETHER
+        </h2>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="glass-card p-4 rounded-3xl overflow-hidden" data-aos="zoom-in" data-aos-delay="100">
-        <img src="stat1.png" class="w-full h-auto rounded-2xl" alt="Analytics win 1">
-      </div>
-      <div class="glass-card p-4 rounded-3xl overflow-hidden" data-aos="zoom-in" data-aos-delay="200">
-        <img src="stat2.png" class="w-full h-auto rounded-2xl" alt="Analytics win 2">
-      </div>
-      <div class="glass-card p-4 rounded-3xl overflow-hidden" data-aos="zoom-in" data-aos-delay="300">
-        <img src="stat3.png" class="w-full h-auto rounded-2xl" alt="Analytics win 3">
-      </div>
-    </div>
-  </section>
-
-  <!-- RECENT WORK -->
-  <section id="work" class="py-24 px-6 md:px-12 max-w-7xl mx-auto bg-white/5 rounded-[4rem] my-12 border border-white/5">
-    <div class="text-center mb-16" data-aos="fade-up">
-      <h2 class="text-4xl md:text-5xl font-black mb-4">Recent Work</h2>
-      <div class="h-1.5 w-20 bg-primary mx-auto rounded-full"></div>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="group relative bg-black rounded-3xl overflow-hidden border border-white/10 transition-transform hover:-translate-y-2" data-aos="zoom-in">
-        <div class="aspect-[9/16] bg-gray-900 relative">
-          <iframe
-            src="https://player.vimeo.com/video/1175824712?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
-            class="absolute top-0 left-0 w-full h-full border-0"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="High Converting Talking Head"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <div class="p-6 bg-black">
-          <h3 class="text-lg font-bold mb-2">High Converting Talking Head</h3>
-        </div>
-      </div>
-
-      <div class="group relative bg-black rounded-3xl overflow-hidden border border-white/10 transition-transform hover:-translate-y-2" data-aos="zoom-in" data-aos-delay="100">
-        <div class="aspect-[9/16] bg-gray-900 relative">
-          <iframe
-            src="https://player.vimeo.com/video/1175824364?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
-            class="absolute top-0 left-0 w-full h-full border-0"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="High Retention Short-Form"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <div class="p-6 bg-black">
-          <h3 class="text-lg font-bold mb-2">High Retention Short-Form</h3>
-        </div>
-      </div>
-
-      <div class="group relative bg-black rounded-3xl overflow-hidden border border-white/10 transition-transform hover:-translate-y-2" data-aos="zoom-in" data-aos-delay="200">
-        <div class="aspect-[9/16] bg-gray-900 relative">
-          <iframe
-            src="https://player.vimeo.com/video/839323182?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
-            class="absolute top-0 left-0 w-full h-full border-0"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="Jan Kralj(#1)"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <div class="p-6 bg-black">
-          <h3 class="text-lg font-bold mb-2">Hook-to-retention Optimized Short-Form</h3>
-        </div>
-      </div>
-
-      <div class="group relative bg-black rounded-3xl overflow-hidden border border-white/10 transition-transform hover:-translate-y-2" data-aos="zoom-in" data-aos-delay="300">
-        <div class="aspect-[9/16] bg-gray-900 relative">
-          <iframe
-            src="https://player.vimeo.com/video/1175826484?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0&badge=0&autopause=0&player_id=0&app_id=58479"
-            class="absolute top-0 left-0 w-full h-full border-0"
-            allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="Reaction Style Short-Form"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <div class="p-6 bg-black">
-          <h3 class="text-lg font-bold mb-2">Reaction Style Short-Form</h3>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT I DO BEST -->
-  <section id="services" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
-    <div class="text-center mb-16" data-aos="fade-up">
-      <h2 class="text-4xl md:text-5xl font-black mb-4">What I do best</h2>
-      <div class="h-1.5 w-20 bg-primary mx-auto rounded-full"></div>
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="glass-card p-8 rounded-[2.5rem] relative overflow-hidden group" data-aos="fade-up">
-        <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-          </svg>
-        </div>
-        <h3 class="text-xl font-bold mb-4">High Retention Editing</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Fast pacing, storytelling, hooks, and structure that keeps viewers watching from start to finish.
+        <p class="text-sm sm:text-base md:text-lg text-gray-400 mb-10 max-w-xl mx-auto leading-relaxed">
+          Ready to scale your content retention and turn views into real community and conversions?
         </p>
-      </div>
 
-      <div class="glass-card p-8 rounded-[2.5rem] relative overflow-hidden group" data-aos="fade-up" data-aos-delay="100">
-        <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-          </svg>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center font-vcr">
+          <a
+            href="https://www.instagram.com/ssarthicc/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary text-xs sm:text-sm py-3.5 px-8 w-full sm:w-auto"
+          >
+            DM ON INSTAGRAM
+          </a>
+
+          <a
+            href="mailto:ssarthak076@gmail.com"
+            class="btn-secondary text-xs sm:text-sm py-3.5 px-8 w-full sm:w-auto"
+          >
+            EMAIL ME
+          </a>
         </div>
-        <h3 class="text-xl font-bold mb-4">Short Form Content</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Reels, Shorts, and TikToks optimized for platform-specific pacing, hooks, and audience behavior.
-        </p>
-      </div>
 
-      <div class="glass-card p-8 rounded-[2.5rem] relative overflow-hidden group" data-aos="fade-up" data-aos-delay="200">
-        <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-          </svg>
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-wrap justify-center items-center gap-8 text-xs font-vcr tracking-widest text-gray-400 uppercase">
+          <a href="https://www.instagram.com/ssarthicc/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+            Instagram: @ssarthicc
+          </a>
+          <span class="text-gray-700">•</span>
+          <a href="https://twitter.com/ssarthicc" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+            Twitter / X: @ssarthicc
+          </a>
+          <span class="text-gray-700">•</span>
+          <a href="mailto:ssarthak076@gmail.com" class="hover:text-white transition-colors">
+            ssarthak076@gmail.com
+          </a>
         </div>
-        <h3 class="text-xl font-bold mb-4">Talking Head Editing</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Clean, punchy edits for entrepreneurs, educators, and creators who want authority and clarity on camera.
-        </p>
       </div>
+      
+    </section>
 
-      <div class="glass-card p-8 rounded-[2.5rem] relative overflow-hidden group" data-aos="fade-up" data-aos-delay="300">
-        <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-6 text-primary group-hover:bg-primary group-hover:text-white transition-all">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.364-6.364l-.707-.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M12 12a3 3 0 110-6 3 3 0 010 6z"></path>
-          </svg>
-        </div>
-        <h3 class="text-xl font-bold mb-4">Content Optimization</h3>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          Dynamic captions, motion graphics, sound design, and tighter pacing to help your content perform better.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section id="contact" class="py-24 px-6 md:px-12 max-w-5xl mx-auto text-center">
-    <div class="glass-card p-12 md:p-20 rounded-[4rem] relative overflow-hidden" data-aos="zoom-in">
-      <div class="purple-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 scale-150"></div>
-
-      <h2 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
-        Let's turn your content into videos people <span class="text-primary">actually watch.</span>
-      </h2>
-
-      <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
-        If you're a creator looking for high-retention editing, let's work together and scale your brand.
-      </p>
-
-      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
-        <a
-          href="https://www.instagram.com/ssarthicc/"
-          target="_blank"
-          class="bg-primary hover:bg-accent text-white px-10 py-5 rounded-2xl text-lg font-bold transition-all shadow-xl shadow-primary/30 w-full sm:w-auto"
-        >
-          Work With Me
-        </a>
-
-        <a
-          href="#work"
-          class="bg-white/5 hover:bg-white/10 border border-white/10 text-white px-10 py-5 rounded-2xl text-lg font-bold transition-all w-full sm:w-auto"
-        >
-          View Portfolio
-        </a>
-      </div>
-
-      <div class="mt-12 flex justify-center gap-8">
-        <a href="https://www.instagram.com/ssarthicc/" target="_blank" class="text-gray-400 hover:text-primary flex items-center gap-2 font-medium">
-          Instagram
-        </a>
-        <a href="mailto:contact@sarthicc.com" class="text-gray-400 hover:text-primary flex items-center gap-2 font-medium">
-          Email
-        </a>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- FOOTER -->
-  <footer class="py-12 px-6 md:px-12 border-t border-white/5 max-w-7xl mx-auto">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
-      <a href="#" class="text-xl font-extrabold tracking-tighter">
-        editedby<span class="text-primary">ssarthicc</span>
-      </a>
+  <footer class="py-12 px-6 md:px-16 border-t border-white/5 max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
+    <a href="#home" class="font-akira text-base text-white hover:opacity-85 transition-opacity">
+      editedbyssarthicc
+    </a>
 
-      <div class="flex gap-8 text-sm text-gray-400">
-        <a href="#work" class="hover:text-white transition-colors">Work</a>
-        <a href="#services" class="hover:text-white transition-colors">Services</a>
-        <a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a>
-        <a href="#wins" class="hover:text-white transition-colors">Wins</a>
-        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
-      </div>
-
-      <p class="text-sm text-gray-500">
-        &copy; 2026 editedbyssarthicc. All rights reserved.
-      </p>
+    <div class="flex flex-wrap gap-8 font-vcr text-xs tracking-widest uppercase text-gray-400">
+      <a href="#home" class="hover:text-white transition-colors">HOME</a>
+      <a href="#previous-work" class="hover:text-white transition-colors">PREVIOUS WORK</a>
+      <a href="#testimonials" class="hover:text-white transition-colors">TESTIMONIALS</a>
+      <a href="#contact" class="hover:text-white transition-colors">CONTACT</a>
     </div>
+
+    <p class="text-xs text-gray-500 font-sans">
+      &copy; 2026 editedbyssarthicc. All rights reserved.
+    </p>
   </footer>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
     AOS.init({
-      duration: 1000,
+      duration: 800,
       once: true,
-      offset: 80,
+      offset: 60,
       easing: "ease-out-cubic",
     });
 
@@ -633,11 +912,11 @@
 
     window.addEventListener("scroll", () => {
       if (window.scrollY > 20) {
-        nav.classList.add("bg-black/80", "backdrop-blur-xl", "py-4", "shadow-2xl", "shadow-primary/5");
-        nav.classList.remove("py-6");
+        nav.classList.add("bg-black/90", "py-3", "shadow-2xl");
+        nav.classList.remove("py-4", "sm:py-5", "bg-black/60");
       } else {
-        nav.classList.remove("bg-black/80", "py-4", "shadow-2xl", "shadow-primary/5");
-        nav.classList.add("py-6");
+        nav.classList.remove("bg-black/90", "py-3", "shadow-2xl");
+        nav.classList.add("py-4", "sm:py-5", "bg-black/60");
       }
 
       if (!mobileMenu.classList.contains("hidden")) {
